@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">🧱 TUMBLEYARD</span>
+      <span id="scene-name" class="scene-name">Free Play Yard</span>
+    </div>
+    <nav class="scenes" aria-label="Scenes">
+      <button class="scene-btn" data-scene="yard">🏡 Yard</button>
+      <button class="scene-btn" data-scene="tower">🗼 Tower</button>
+      <button class="scene-btn" data-scene="bridge">🌉 Bridge</button>
+      <button class="scene-btn" data-scene="rover">🚗 Rover</button>
+      <button class="scene-btn" data-scene="castle">🏰 Castle</button>
+    </nav>
+    <div class="stats">
+      <span id="stars" class="stars">☆☆☆</span>
+      <span id="score" class="score">Score 0</span>
+      <button id="drive-btn" class="pill-btn" title="Hold to drive wheels (or hold SPACE)">🚗 DRIVE</button>
+      <button id="freeze-btn" class="pill-btn" title="Pause the simulation (F)">⏸ Pause</button>
+      <button id="undo-btn" class="pill-btn" title="Undo (Ctrl+Z)">↩ Undo</button>
+      <button id="clear-btn" class="pill-btn" title="Remove everything you built">🧹 Clear</button>
+      <button id="mute-btn" class="pill-btn" title="Mute sounds (M)">🔊 Sound</button>
+      <button id="help-btn" class="pill-btn" title="How to play (H)">❓ Help</button>
+    </div>
+  </header>
+
+  <div id="goal-panel" class="hidden">
+    <span id="goal-text">🎯 Build something!</span>
+    <div class="goal-track"><div id="goal-bar"></div></div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="win-banner">🏆 CHALLENGE COMPLETE! 🏆</div>
+
+  <footer id="toolbar-wrap">
+    <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+    <div id="tool-hint">Drag bodies around. Click to inspect.</div>
+  </footer>
+
+  <aside id="help" class="hidden">
+    <h2>How to play Tumbleyard</h2>
+    <p><b>Build:</b> pick a part in the toolbar, then click (or drag for beams) on the yard. Parts that touch weld together — beams snap to beams, wheels pin onto chassis.</p>
+    <p><b>Drive:</b> hold <b>SPACE</b> (or the DRIVE button) to spin every wheel. Build a car and drive it!</p>
+    <p><b>Break:</b> joints snap under heavy load. Drop balls, place bombs and click them to explode.</p>
+    <p><b>Challenges:</b> Tower (reach the flag), Bridge (get the ball across), Rover (drive past the finish), Castle (knock it down). Each pays 500 points.</p>
+    <p><b>Keys:</b> 1–0 tools · R rotate · F pause · M mute · Ctrl+Z undo · Del demolish selected · H help.</p>
+    <p>Everything you build is yours — there is no wrong way to play, only physics.</p>
+    <button id="help-close">Got it!</button>
+  </aside>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
